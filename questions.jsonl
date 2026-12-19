@@ -1,0 +1,10 @@
+{"question": "How large can a chunk be before the chunker splits it?", "gold_doc": "chunking"}
+{"question": "Why is one sentence of overlap kept between chunks?", "gold_doc": "chunking"}
+{"question": "What happens when the embedding model is not installed?", "gold_doc": "retrieval"}
+{"question": "Can TF-IDF scores and embedding scores be compared?", "gold_doc": "retrieval"}
+{"question": "How does the extractive mode choose its sentences?", "gold_doc": "answering"}
+{"question": "What happens if the LLM call fails?", "gold_doc": "answering"}
+{"question": "Why is there one citation per document instead of one per chunk?", "gold_doc": "citations"}
+{"question": "Where does the source URL come from?", "gold_doc": "citations"}
+{"question": "What three numbers does the evaluation harness report?", "gold_doc": "evaluation"}
+{"question": "Which settings can be changed with environment variables?", "gold_doc": "configuration"}
