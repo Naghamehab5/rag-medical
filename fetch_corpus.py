@@ -36,6 +36,8 @@ SLUGS = [
 DROP_BLOCKS = re.compile(r"<(script|style|button|figcaption)\b.*?</\1>", re.S | re.I)
 LIST_ITEM = re.compile(r"</li>", re.I)
 CHROME = re.compile(r"<(nav|header|footer|noscript|form|aside)\b.*?</\1>", re.S | re.I)
+# Every fact sheet body ends with a "Related" sidebar of links, dates and tags.
+RELATED_BLOCK = re.compile(r'data-placeholder-label="Related[^"]*"|<p class="section-header">Related</p>')
 TAGS = re.compile(r"<[^>]+>")
 ENTITIES = {"&nbsp;": " ", "&#160;": " ", "&amp;": "&", "&lt;": "<",
             "&gt;": ">", "&quot;": '"', "&#39;": "'", "&rsquo;": "'",
@@ -63,6 +65,12 @@ def page_text(markup: str) -> str:
     end = markup.find("<footer", body_start)
     segment = markup[body_start : end if end != -1 else body_start + 120_000]
     segment = DROP_BLOCKS.sub(" ", segment)
+    # Cut the trailing "Related" sidebar: its link titles, dates and tag lists are
+    # not fact sheet text, and they crowd real sentences out of the index.
+    related = RELATED_BLOCK.search(segment)
+    if related:
+        segment = segment[: related.start()]
+        segment = segment[: segment.rfind("<")]  # drop the half tag we cut through
     segment = LIST_ITEM.sub(". ", segment)
     text = TAGS.sub("\n", segment)
     text = html.unescape(text)
