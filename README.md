@@ -1,4 +1,5 @@
 # Medical RAG service
+Live demo: https://rag-medical-mq2n.onrender.com
 
 Answers questions about a corpus of documents using only those documents, and
 returns the sources it used. Runs without an API key in extractive mode, and with a
